@@ -11,9 +11,9 @@ import SectionHeading from '../components/ui/SectionHeading';
 import BlogCard from '../components/blog/BlogCard';
 
 const VALUES = [
-  { icon: Sparkles, title: 'Curated selection', text: 'Every model on the floor is chosen for character, quality and real riding value.' },
-  { icon: ShieldCheck, title: 'Honest advice', text: 'Our team knows engineering, legal paperwork and the brands we stand behind.' },
-  { icon: Wrench, title: 'After-sales care', text: 'Attentive service and dependable support long after you ride away.' },
+  { icon: Sparkles, title: 'Curated selection', text: 'Every model on the floor is chosen for character, quality and real riding value.', to: '/motor', cta: 'Browse the models' },
+  { icon: ShieldCheck, title: 'Honest advice', text: 'Our team knows engineering, legal paperwork and the brands we stand behind.', to: '/blog', cta: 'Read the guides' },
+  { icon: Wrench, title: 'After-sales care', text: 'Attentive service and dependable support long after you ride away.', to: '/contact', cta: 'Talk to our team' },
 ];
 
 export default function Home() {
@@ -68,20 +68,28 @@ export default function Home() {
 
       {/* VALUE STRIP */}
       <section className="container-x relative z-10 mt-12 grid gap-4 md:grid-cols-3">
-        {VALUES.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-black/[0.03]">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl bg-crimson/10 text-crimson">
+        {VALUES.map(({ icon: Icon, title, text, to, cta }) => (
+          <Link
+            key={title}
+            to={to}
+            className="group flex flex-col rounded-3xl bg-white p-6 shadow-card ring-1 ring-black/[0.03] transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+          >
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-2xl bg-ink/5 text-ink transition duration-300 group-hover:bg-ink group-hover:text-white">
               <Icon size={22} />
             </div>
             <h3 className="text-lg font-bold">{title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink/60">{text}</p>
-          </div>
+            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/60">{text}</p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+              {cta}
+              <ArrowRight size={16} className="transition duration-300 group-hover:translate-x-1" />
+            </span>
+          </Link>
         ))}
       </section>
 
       {/* CATEGORY BENTO */}
       <section className="container-x mt-28">
-        <SectionHeading eyebrow="Browse by style" title="Four families. One obsession." link={{ to: '/motor', label: 'View all' }} />
+        <SectionHeading eyebrow="Browse by style" title="Four families, one obsession" link={{ to: '/motor', label: 'View all' }} />
         <div className="mt-10 grid auto-rows-[260px] gap-4 md:grid-cols-3">
           {CATEGORIES.map((c, i) => (
             <Link
@@ -167,11 +175,11 @@ export default function Home() {
 
       {/* CTA */}
       <section className="container-x mt-28 mb-8">
-        <div className="relative overflow-hidden rounded-[32px] bg-crimson px-8 py-16 text-white sm:px-16">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative overflow-hidden rounded-[32px] bg-ink px-8 py-16 text-white ring-1 ring-black/5 sm:px-16">
+          <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-crimson/25 blur-3xl" />
           <div className="relative max-w-2xl">
             <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">Ready for your next ride?</h2>
-            <p className="mt-4 text-white/80">Visit the showroom, test the feel, and let our team help you choose.</p>
+            <p className="mt-4 text-white/70">Visit the showroom, test the feel, and let our team help you choose.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
                 Book a visit <ArrowRight size={16} />

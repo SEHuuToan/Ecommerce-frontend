@@ -1,9 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Phone, MessageCircle, Gauge, Palette, Tag, Factory, Cog, Check, ChevronRight } from 'lucide-react';
+import { Phone, MessageCircle, Gauge, Palette, Tag, Factory, Cog, Check, ChevronRight, History } from 'lucide-react';
 import { useAllProducts, useProduct } from '../api/queries';
 import { getCategoryName } from '../data/categories';
-import { formatPrice, splitOptions } from '../utils/format';
+import { formatPrice, imageUrlOf, splitOptions } from '../utils/format';
+import { recordView, useRecentlyViewed } from '../hooks/useRecentlyViewed';
 import ProductCard from '../components/product/ProductCard';
 import { SkeletonGrid, ErrorState } from '../components/ui/States';
 
@@ -34,6 +35,7 @@ function ProductContent({ product }) {
   const options = splitOptions(option);
 
   useEffect(() => setActive(0), [id]);
+  useEffect(() => recordView(product), [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const gallery = image.map((i) => i.url).filter(Boolean);
   const current = gallery[active];
@@ -144,8 +146,43 @@ function ProductContent({ product }) {
         </section>
       )}
 
+      <RecentlyViewed currentId={id} />
       <RelatedProducts category={category} currentId={id} />
     </>
+  );
+}
+
+// Shown only after the visitor has opened at least one other motorcycle this session
+function RecentlyViewed({ currentId }) {
+  const viewed = useRecentlyViewed().filter((p) => p._id !== currentId);
+  if (viewed.length === 0) return null;
+  return (
+    <section className="container-x mt-24" aria-label="Recently viewed motorcycles">
+      <div className="flex items-center gap-3">
+        <History size={18} className="text-crimson" />
+        <h2 className="text-2xl font-extrabold">Recently viewed</h2>
+      </div>
+      <ul className="scrollbar-hidden mt-6 flex gap-4 overflow-x-auto pb-2">
+        {viewed.map((p) => (
+          <li key={p._id} className="w-56 shrink-0">
+            <Link
+              to={`/products/${p._id}`}
+              className="group flex flex-col overflow-hidden rounded-2xl bg-white p-2.5 shadow-card ring-1 ring-black/[0.03] transition hover:-translate-y-0.5 hover:shadow-lift"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-xl bg-paper">
+                {imageUrlOf(p) && (
+                  <img src={imageUrlOf(p)} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                )}
+              </div>
+              <div className="px-1.5 pb-1 pt-3">
+                <p className="line-clamp-1 text-sm font-bold">{p.name}</p>
+                <p className="mt-0.5 font-display text-base font-extrabold">{formatPrice(p.price)}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
