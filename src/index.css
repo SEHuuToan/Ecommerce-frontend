@@ -1,13 +1,62 @@
-*{
-    margin: 0;
-}
-body{
-    margin: 0;
-    font-family: 'poppins';
-}
-code{
-    font-family: 'Courier New', Courier, monospace;
-}
-html, body, :root{
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-crimson text-white;
+  }
+  /* Hide every scrollbar but keep scrolling (wheel, touch, keyboard).
+     Hidden bars also stop the layout jump when body overflow is locked. */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-crimson;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-crimson/25 transition duration-300 hover:-translate-y-0.5 hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:border-white hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-semibold text-ink transition duration-300 hover:border-ink hover:bg-ink hover:text-white;
+  }
+  .skeleton {
+    @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,#ececea_0%,#f8f8f7_50%,#ececea_100%)] bg-[length:800px_100%];
+  }
 }
